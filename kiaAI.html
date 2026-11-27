@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dracin Corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Warna & font ===== */
+    :root {
+      --lak: #8c1c2b;        /* merah lak */
+      --lak-tua: #5e101c;
+      --giok: #1f6f5c;       /* hijau giok */
+      --emas: #e0b252;
+      --kabut: #edf1ec;      /* latar terang */
+      --tinta: #231a1c;
+      --putih: #fffdf9;
+      --judul: "Noto Serif SC", "Songti SC", Georgia, serif;
+      --isi: "Figtree", "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--isi);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--tinta);
+      background: var(--kabut);
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--emas); outline-offset: 3px; }
+    .wadah { width: min(1060px, 92%); margin: 0 auto; }
+
+    /* Pola kisi jendela khas arsitektur Tiongkok */
+    .kisi-jendela {
+      background-color: var(--lak);
+      background-image:
+        linear-gradient(rgba(224,178,82,.28) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(224,178,82,.28) 2px, transparent 2px);
+      background-size: 44px 44px;
+    }
+
+    /* ===== Hero ===== */
+    .hero { color: var(--putih); position: relative; overflow: hidden; }
+    .hero::after {            /* lapisan gelap agar teks terbaca */
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, var(--lak-tua) 15%, rgba(94,16,28,.55) 100%);
+    }
+    .hero .wadah { position: relative; z-index: 1; }
+
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 22px 0; }
+    .logo { font-family: var(--judul); font-weight: 900; font-size: 1.35rem; text-decoration: none; color: var(--emas); }
+    nav ul { display: flex; gap: 22px; list-style: none; }
+    nav ul a { text-decoration: none; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+    nav ul a:hover { border-color: var(--emas); }
+
+    .hero-isi { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 56px 0 88px; }
+    .hero h1 {
+      font-family: var(--judul);
+      font-weight: 900;
+      font-size: clamp(2.6rem, 8vw, 5.4rem);
+      line-height: 1.05;
+      max-width: 12ch;
+    }
+    .hero p { max-width: 44ch; margin: 22px 0 30px; font-size: 1.12rem; }
+
+    .tombol {
+      display: inline-block;
+      font-family: var(--judul);
+      font-weight: 900;
+      text-decoration: none;
+      padding: 12px 28px;
+      background: var(--emas);
+      color: var(--lak-tua);
+      border: 2px solid var(--emas);
+      border-radius: 4px;
+    }
+    .tombol:hover { background: transparent; color: var(--emas); }
+
+    /* Tulisan vertikal ala gulungan kaligrafi */
+    .gulungan {
+      writing-mode: vertical-rl;
+      font-family: var(--judul);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      letter-spacing: .18em;
+      color: var(--emas);
+      border-left: 3px solid var(--emas);
+      padding-left: 18px;
+      user-select: none;
+    }
+
+    /* ===== Umum ===== */
+    .bagian { padding: 68px 0; }
+    .bagian h2 { font-family: var(--judul); font-weight: 900; font-size: clamp(1.8rem, 4.5vw, 2.6rem); color: var(--lak); }
+    .bagian .pengantar { max-width: 52ch; margin: 8px 0 30px; }
+
+    /* ===== Genre ===== */
+    .genre { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+    .genre article {
+      background: var(--putih);
+      border: 2px solid var(--lak);
+      border-top: 8px solid var(--lak);
+      padding: 22px;
+    }
+    .genre article:nth-child(even) { border-color: var(--giok); }
+    .genre h3 { font-family: var(--judul); font-size: 1.3rem; margin-bottom: 6px; }
+    .genre .ikon { font-size: 2rem; display: block; margin-bottom: 6px; }
+
+    /* ===== Daftar tontonan ===== */
+    .saring { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .saring button {
+      font: inherit; font-weight: 600; cursor: pointer;
+      padding: 7px 18px;
+      border: 2px solid var(--giok);
+      background: transparent; color: var(--giok);
+      border-radius: 999px;
+    }
+    .saring button[aria-pressed="true"] { background: var(--giok); color: var(--putih); }
+
+    .daftar { list-style: none; border-top: 2px solid var(--tinta); }
+    .daftar li {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 20px;
+      padding: 18px 4px;
+      border-bottom: 1px solid rgba(35,26,28,.25);
+    }
+    .daftar h3 { font-family: var(--judul); font-size: 1.25rem; }
+    .daftar .tahun { font-weight: 600; color: var(--lak); text-align: right; }
+    .daftar p { grid-column: 1 / -1; max-width: 70ch; }
+    .daftar li[hidden] { display: none; }
+
+    /* ===== Tips ===== */
+    .tips { background: var(--giok); color: var(--putih); }
+    .tips h2 { color: var(--emas); }
+    .tips ul { margin-top: 20px; padding-left: 1.2rem; max-width: 60ch; }
+    .tips li { margin-bottom: 10px; }
+
+    footer { padding: 36px 0; text-align: center; font-size: .95rem; }
+
+    @media (max-width: 700px) {
+      .gulungan { display: none; }
+      .hero-isi { padding: 36px 0 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero kisi-jendela">
+    <div class="wadah">
+      <nav>
+        <a class="logo" href="#atas">Dracin Corner</a>
+        <ul>
+          <li><a href="#genre">Genre</a></li>
+          <li><a href="#tontonan">Tontonan</a></li>
+          <li><a href="#tips">Tips</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-isi" id="atas">
+        <div>
+          <h1>Maraton drama Cina tanpa rasa bersalah.</h1>
+          <p>Dari intrik istana sampai cinta kampus, ini catatan dracin favoritku. Siapkan camilan, tisu, dan waktu yang panjang.</p>
+          <a class="tombol" href="#tontonan">Lihat daftar tontonan</a>
+        </div>
+        <div class="gulungan" aria-hidden="true">戏如人生</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="bagian" id="genre">
+      <div class="wadah">
+        <h2>Genre yang paling sering kutonton</h2>
+        <p class="pengantar">Setiap genre punya suasana sendiri. Pilih sesuai mood malam ini.</p>
+
+        <div class="genre">
+          <article>
+            <span class="ikon" aria-hidden="true">🏯</span>
+            <h3>Drama istana</h3>
+            <p>Perebutan kekuasaan, strategi, dan kostum yang megah.</p>
+          </article>
+          <article>
+            <span class="ikon" aria-hidden="true">⚔️</span>
+            <h3>Wuxia</h3>
+            <p>Dunia persilatan, kesetiaan, dan duel di atas atap.</p>
+          </article>
+          <article>
+            <span class="ikon" aria-hidden="true">🌸</span>
+            <h3>Xianxia</h3>
+            <p>Fantasi dewa-dewi, kultivasi, dan kisah cinta lintas alam.</p>
+          </article>
+          <article>
+            <span class="ikon" aria-hidden="true">🎓</span>
+            <h3>Romansa modern</h3>
+            <p>Kampus, kantor, dan cinta yang pelan-pelan tumbuh.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagian" id="tontonan" style="padding-top:0">
+      <div class="wadah">
+        <h2>Daftar tontonan</h2>
+        <p class="pengantar">Pilih genre untuk menyaring daftar.</p>
+
+        <div class="saring" id="saring">
+          <button type="button" data-genre="semua" aria-pressed="true">Semua</button>
+          <button type="button" data-genre="istana" aria-pressed="false">Istana</button>
+          <button type="button" data-genre="xianxia" aria-pressed="false">Xianxia</button>
+          <button type="button" data-genre="modern" aria-pressed="false">Modern</button>
+        </div>
+
+        <ul class="daftar" id="daftar">
+          <li data-genre="istana">
+            <h3>Nirvana in Fire</h3><span class="tahun">2015</span>
+            <p>Seorang ahli strategi kembali ke ibu kota untuk membersihkan nama keluarganya. Pelan, tapi penuh kejutan.</p>
+          </li>
+          <li data-genre="istana">
+            <h3>Story of Yanxi Palace</h3><span class="tahun">2018</span>
+            <p>Pelayan istana berjuang naik pangkat di tengah persaingan para selir.</p>
+          </li>
+          <li data-genre="xianxia">
+            <h3>The Untamed</h3><span class="tahun">2019</span>
+            <p>Dua kultivator dengan sifat bertolak belakang mengungkap rahasia masa lalu perguruan mereka.</p>
+          </li>
+          <li data-genre="xianxia">
+            <h3>Love Between Fairy and Devil</h3><span class="tahun">2022</span>
+            <p>Dewi dan iblis yang seharusnya bermusuhan justru terikat takdir.</p>
+          </li>
+          <li data-genre="modern">
+            <h3>Go Go Squid!</h3><span class="tahun">2019</span>
+            <p>Gamer profesional dan mahasiswi komputer bertemu lewat dunia game online.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bagian tips" id="tips">
+      <div class="wadah">
+        <h2>Tips nonton biar nggak nyesel</h2>
+        <ul>
+          <li>Cek jumlah episodenya dulu. Banyak dracin punya 40 sampai 50 episode.</li>
+          <li>Pilih subtitle Indonesia yang rapi supaya istilah gelar dan silsilah tetap jelas.</li>
+          <li>Catat nama tokoh utama di awal. Nama kuno sering mirip satu sama lain.</li>
+          <li>Jangan baca spoiler di kolom komentar sebelum tamat.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wadah">© 2026 Dracin Corner. Dibuat dengan HTML, CSS, dan sedikit JavaScript.</div>
+  </footer>
+
+  <script>
+    // Penyaring daftar tontonan berdasarkan genre
+    const tombol = document.querySelectorAll('#saring button');
+    const item = document.querySelectorAll('#daftar li');
+
+    tombol.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tombol.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        t.setAttribute('aria-pressed', 'true');
+        const pilih = t.dataset.genre;
+        item.forEach(function (li) {
+          li.hidden = pilih !== 'semua' && li.dataset.genre !== pilih;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
